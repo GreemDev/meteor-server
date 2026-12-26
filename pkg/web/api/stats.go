@@ -18,8 +18,6 @@ import (
 )
 
 type Stats struct {
-	core.Config
-
 	Date string `json:"date"`
 
 	Builds map[string]int `json:"builds"`
@@ -41,7 +39,6 @@ func InitStats() {
 
 func StatsHandler(w http.ResponseWriter, r *http.Request) {
 	core.Json(w, Stats{
-		Config: core.GetConfig(),
 		Date:   core.GetDate(),
 		Builds: builds,
 	})
