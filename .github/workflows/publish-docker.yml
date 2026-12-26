@@ -18,6 +18,13 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - name: Force IMAGE_NAME to lowercase
+        uses: actions/github-script@v9
+        with:
+          github-token: n/a
+          script: |
+            core.exportVariable('IMAGE_NAME', process.env.IMAGE_NAME.toLowerCase());
+
       - name: Checkout repo
         uses: actions/checkout@v6
 
