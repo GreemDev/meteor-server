@@ -6,28 +6,23 @@ import (
 	"encoding/json"
 	"encoding/xml"
 	"errors"
-	"golang.org/x/mod/semver"
 	"io"
 	"meteor-server/pkg/core"
-	"meteor-server/pkg/db"
 	"net/http"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
+
+	"golang.org/x/mod/semver"
 )
 
 type Stats struct {
 	core.Config
 
-	Date          string `json:"date"`
-	Downloads     int    `json:"downloads"`
-	OnlinePlayers int    `json:"onlinePlayers"`
+	Date string `json:"date"`
 
 	Builds map[string]int `json:"builds"`
-
-	// For compatibility with old Meteor versions that check this field without a safety check
-	Version string `json:"version"`
 }
 
 var builds map[string]int
@@ -45,29 +40,11 @@ func InitStats() {
 }
 
 func StatsHandler(w http.ResponseWriter, r *http.Request) {
-	date := r.URL.Query().Get("date")
-
-	if date == "" {
-		g := db.GetGlobal()
-
-		core.Json(w, Stats{
-			Config:        core.GetConfig(),
-			Date:          core.GetDate(),
-			Downloads:     g.Downloads,
-			OnlinePlayers: GetPlayingCount(),
-			Builds:        builds,
-			Version:       "0.0.0",
-		})
-	} else {
-		stats, err := db.GetJoinStats(date)
-
-		if err != nil {
-			core.JsonError(w, "Invalid date.")
-			return
-		}
-
-		core.Json(w, stats)
-	}
+	core.Json(w, Stats{
+		Config: core.GetConfig(),
+		Date:   core.GetDate(),
+		Builds: builds,
+	})
 }
 
 func RecheckMavenHandler(w http.ResponseWriter, _ *http.Request) {
@@ -122,7 +99,7 @@ type FabricMod struct {
 func getBuildNumbers() map[string]int {
 	builds := make(map[string]int)
 
-	res, err := http.Get("https://maven.meteordev.org/snapshots/meteordevelopment/meteor-client/maven-metadata.xml")
+	res, err := http.Get("https://mvn.greemdev.net/snapshots/net/greemdev/meteor-client/maven-metadata.xml")
 	if err != nil {
 		return builds
 	}
@@ -164,7 +141,7 @@ func getBuildNumbers() map[string]int {
 }
 
 func getBuildNumber(version string) (int, error) {
-	res, err := http.Get("https://maven.meteordev.org/snapshots/meteordevelopment/meteor-client/" + version + "/maven-metadata.xml")
+	res, err := http.Get("https://mvn.greemdev.net/snapshots/net/greemdev/meteor-client/" + version + "/maven-metadata.xml")
 	if err != nil {
 		return -1, err
 	}
@@ -187,7 +164,7 @@ func getBuildNumber(version string) (int, error) {
 		}
 	}
 
-	res, err = http.Get("https://maven.meteordev.org/snapshots/meteordevelopment/meteor-client/" + version + "/" + filename)
+	res, err = http.Get("https://mvn.greemdev.net/snapshots/net/greemdev/meteor-client/" + version + "/" + filename)
 	if err != nil {
 		return -1, err
 	}

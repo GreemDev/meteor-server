@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"io"
 	"meteor-server/pkg/core"
-	"meteor-server/pkg/db"
 	"net/http"
 )
 
@@ -37,8 +36,6 @@ func DownloadHandler(w http.ResponseWriter, r *http.Request) {
 		"https://maven.meteordev.org/snapshots/meteordevelopment/meteor-client/"+version+"-SNAPSHOT",
 		fmt.Sprintf("meteor-client-%s-%d.jar", version, build),
 	)
-
-	db.IncrementDownloads()
 }
 
 func DownloadBaritoneHandler(w http.ResponseWriter, r *http.Request) {
