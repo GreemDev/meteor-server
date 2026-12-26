@@ -33,7 +33,7 @@ func DownloadHandler(w http.ResponseWriter, r *http.Request) {
 
 	downloadFromMaven(
 		w, r,
-		"https://maven.meteordev.org/snapshots/meteordevelopment/meteor-client/"+version+"-SNAPSHOT",
+		"https://mvn.greemdev.net/snapshots/net/greemdev/meteor-client/"+version+"-SNAPSHOT",
 		fmt.Sprintf("meteor-client-%s-%d.jar", version, build),
 	)
 }
@@ -47,7 +47,7 @@ func DownloadBaritoneHandler(w http.ResponseWriter, r *http.Request) {
 
 	downloadFromMaven(
 		w, r,
-		"https://maven.meteordev.org/snapshots/meteordevelopment/baritone/"+version+"-SNAPSHOT",
+		"https://mvn.greemdev.net/snapshots/meteordevelopment/baritone/"+version+"-SNAPSHOT",
 		fmt.Sprintf("baritone-meteor-%s.jar", version),
 	)
 }
