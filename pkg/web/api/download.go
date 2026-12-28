@@ -32,9 +32,9 @@ func DownloadHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	downloadFromMaven(
-		w, r,
+		w,
 		"https://mvn.greemdev.net/snapshots/net/greemdev/meteor-client/"+version+"-SNAPSHOT",
-		fmt.Sprintf("meteor-client-%s-%d.jar", version, build),
+		fmt.Sprintf("greteor-client-%s-%d.jar", version, build),
 	)
 }
 
@@ -46,13 +46,13 @@ func DownloadBaritoneHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	downloadFromMaven(
-		w, r,
+		w,
 		"https://mvn.greemdev.net/snapshots/meteordevelopment/baritone/"+version+"-SNAPSHOT",
 		fmt.Sprintf("baritone-meteor-%s.jar", version),
 	)
 }
 
-func downloadFromMaven(w http.ResponseWriter, r *http.Request, url string, filename string) {
+func downloadFromMaven(w http.ResponseWriter, url string, filename string) {
 	// Get maven version
 	res, err := http.Get(url + "/maven-metadata.xml")
 	if err != nil {
